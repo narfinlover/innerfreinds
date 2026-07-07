@@ -3,196 +3,84 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>InnerCircle • Your Private World</title>
+    <title>InnerCircle</title>
     <script src="https://cdn.tailwindcss.com"></script>
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
     <style>
-        body { font-family: system-ui, -apple-system, sans-serif; }
+        body { font-family: system-ui, sans-serif; }
         .section { display: none; }
-        .section.active { display: block !important; }
-        .avatar-option {
+        .section.active { display: block; }
+        .avatar {
             transition: all 0.1s ease;
         }
-        .avatar-option.selected {
-            border: 3px solid #6366f1 !important;
-            background-color: #27272a !important;
+        .avatar.selected {
+            border: 3px solid #6366f1;
+            background-color: #27272a;
         }
     </style>
 </head>
-<body class="bg-zinc-950 flex items-center justify-center min-h-screen p-4">
+<body class="bg-zinc-950 flex justify-center items-center min-h-screen p-4">
+    
     <!-- Phone Frame -->
-    <div class="w-full max-w-[420px] bg-zinc-900 rounded-[60px] overflow-hidden border-[12px] border-zinc-950 shadow-2xl" style="height: 780px;">
+    <div class="w-full max-w-[400px] bg-zinc-900 rounded-[50px] overflow-hidden border-[12px] border-zinc-950" style="height: 750px;">
         
         <!-- Status Bar -->
-        <div class="h-11 bg-zinc-950 flex items-center justify-between px-6 text-xs text-zinc-400">
+        <div class="h-11 bg-zinc-950 px-6 flex items-center justify-between text-xs text-zinc-400">
             <div>9:41</div>
-            <div class="flex items-center gap-x-1">
-                <span>87</span>
-                <i class="fa-solid fa-battery-three-quarters"></i>
-            </div>
+            <div>87 <i class="fa-solid fa-battery-three-quarters"></i></div>
         </div>
 
-        <!-- ==================== ONBOARDING SCREEN ==================== -->
-        <div id="onboarding" class="section active bg-zinc-950 h-full flex flex-col p-8 pt-12">
+        <!-- ONBOARDING -->
+        <div id="onboarding" class="section active bg-zinc-950 h-full p-8 flex flex-col">
             <div class="flex-1 flex flex-col justify-center">
-                <div class="text-center mb-10">
-                    <div class="mx-auto w-20 h-20 bg-gradient-to-br from-indigo-500 to-purple-600 rounded-3xl flex items-center justify-center mb-6">
+                <div class="text-center mb-8">
+                    <div class="mx-auto w-20 h-20 bg-gradient-to-br from-indigo-500 to-purple-600 rounded-3xl flex items-center justify-center mb-5">
                         <i class="fa-solid fa-users text-white text-4xl"></i>
                     </div>
-                    <h1 class="text-5xl font-bold tracking-tighter text-white">InnerCircle</h1>
-                    <p class="text-zinc-400 mt-3 text-xl">Your small world.<br>With only your friends.</p>
+                    <h1 class="text-5xl font-bold text-white tracking-tighter">InnerCircle</h1>
+                    <p class="text-zinc-400 mt-2">Your small world.<br>With only your friends.</p>
                 </div>
 
-                <div class="space-y-5">
-                    <!-- Name -->
-                    <div>
-                        <label class="block text-sm text-zinc-400 mb-2">What should we call you?</label>
-                        <input id="name-input" type="text" value="Heartbroken"
-                               class="w-full bg-zinc-800 border border-zinc-700 focus:border-indigo-500 rounded-2xl px-5 py-3.5 text-lg text-white outline-none">
-                    </div>
+                <div class="mb-4">
+                    <label class="text-sm text-zinc-400 block mb-1.5">What should we call you?</label>
+                    <input id="name" type="text" value="Heartbroken" 
+                           class="w-full bg-zinc-800 border border-zinc-700 rounded-2xl px-5 py-3 text-lg text-white outline-none">
+                </div>
 
-                    <!-- Avatars -->
-                    <div>
-                        <label class="block text-sm text-zinc-400 mb-3">Pick your avatar</label>
-                        <div class="grid grid-cols-5 gap-3" id="avatar-grid"></div>
-                    </div>
+                <div class="mb-6">
+                    <label class="text-sm text-zinc-400 block mb-2">Pick your avatar</label>
+                    <div class="grid grid-cols-5 gap-3" id="avatars"></div>
                 </div>
             </div>
 
-            <!-- Continue Button -->
-            <button onclick="goToCreateScreen()"
-                    class="w-full py-4 bg-white text-zinc-950 font-semibold text-lg rounded-3xl mt-6 active:scale-[0.985]">
+            <button onclick="goToCreate()" 
+                    class="w-full bg-white text-zinc-950 font-semibold py-4 rounded-3xl text-lg">
                 Continue →
             </button>
         </div>
 
-        <!-- ==================== CREATE SCREEN ==================== -->
-        <div id="create-screen" class="section bg-zinc-950 h-full flex flex-col p-6 pt-8">
-            <div class="flex items-center gap-x-3 mb-8">
-                <div class="w-9 h-9 bg-zinc-800 rounded-2xl flex items-center justify-center">
-                    <i class="fa-solid fa-user text-zinc-400"></i>
-                </div>
-                <div>
-                    <div class="text-sm text-zinc-400">Welcome back,</div>
-                    <div id="welcome-name" class="font-semibold text-xl text-white"></div>
+        <!-- CREATE SCREEN -->
+        <div id="create" class="section bg-zinc-950 h-full p-6 pt-8 flex flex-col">
+            <div class="mb-8">
+                <div class="flex items-center gap-x-3">
+                    <div class="w-9 h-9 bg-zinc-800 rounded-2xl flex items-center justify-center">
+                        <i class="fa-solid fa-user text-zinc-400"></i>
+                    </div>
+                    <div>
+                        <div class="text-sm text-zinc-400">Welcome back,</div>
+                        <div id="welcome" class="font-semibold text-xl text-white"></div>
+                    </div>
                 </div>
             </div>
 
-            <h2 class="text-3xl font-bold tracking-tight text-white mb-1">Start your circle</h2>
-            <p class="text-zinc-400 mb-6">Create a private space or join with a link from a friend.</p>
+            <h2 class="text-3xl font-bold text-white mb-1">Start your circle</h2>
+            <p class="text-zinc-400 mb-6">Create a private space or join with a link.</p>
 
-            <!-- Create Circle Card -->
-            <div onclick="createNewCircle()" 
-                 class="bg-zinc-900 hover:bg-zinc-800 border border-zinc-700 hover:border-indigo-500 rounded-3xl p-6 mb-4 cursor-pointer">
-                <div class="flex items-center gap-x-4">
+            <div onclick="createCircle()" 
+                 class="bg-zinc-900 border border-zinc-700 hover:border-indigo-500 rounded-3xl p-6 mb-4 cursor-pointer">
+                <div class="flex gap-x-4">
                     <div class="w-12 h-12 bg-indigo-500/10 text-indigo-400 rounded-2xl flex items-center justify-center">
                         <i class="fa-solid fa-plus text-3xl"></i>
                     </div>
                     <div>
                         <div class="font-semibold text-xl">Create a Circle</div>
-                        <div class="text-sm text-zinc-400">Start a private space for you and your closest friends</div>
-                    </div>
-                </div>
-            </div>
-
-            <!-- Join Card -->
-            <div onclick="joinWithLink()" 
-                 class="bg-zinc-900 hover:bg-zinc-800 border border-zinc-700 hover:border-purple-500 rounded-3xl p-6 cursor-pointer">
-                <div class="flex items-center gap-x-4">
-                    <div class="w-12 h-12 bg-purple-500/10 text-purple-400 rounded-2xl flex items-center justify-center">
-                        <i class="fa-solid fa-link text-3xl"></i>
-                    </div>
-                    <div>
-                        <div class="font-semibold text-xl">Join with Link</div>
-                        <div class="text-sm text-zinc-400">Paste the invite link a host sent you</div>
-                    </div>
-                </div>
-            </div>
-
-            <div class="mt-auto text-center pb-4">
-                <div onclick="resetApp()" class="text-xs text-zinc-500 cursor-pointer inline-flex items-center gap-x-1">
-                    <i class="fa-solid fa-redo text-[10px]"></i>
-                    <span>Reset everything</span>
-                </div>
-            </div>
-        </div>
-
-    </div>
-
-    <script>
-        // Create avatar grid
-        function createAvatarGrid() {
-            const container = document.getElementById('avatar-grid');
-            const emojis = ['😎', '🦊', '🐼', '🐨', '🦁', '🐸', '🐧', '🦄', '👾', '🌟'];
-            
-            emojis.forEach(emoji => {
-                const div = document.createElement('div');
-                div.className = `avatar-option w-12 h-12 bg-zinc-800 rounded-2xl flex items-center justify-center text-3xl cursor-pointer`;
-                div.dataset.emoji = emoji;
-                div.innerHTML = emoji;
-
-                div.onclick = function() {
-                    // Remove selected from all
-                    document.querySelectorAll('.avatar-option').forEach(el => {
-                        el.classList.remove('selected');
-                    });
-                    // Select this one
-                    div.classList.add('selected');
-                };
-                
-                container.appendChild(div);
-            });
-
-            // Pre-select the purple monster (like in your screenshot)
-            setTimeout(() => {
-                const purple = container.querySelector('[data-emoji="👾"]');
-                if (purple) purple.classList.add('selected');
-            }, 80);
-        }
-
-        // Go from Onboarding to Create screen
-        function goToCreateScreen() {
-            const nameInput = document.getElementById('name-input').value.trim() || 'You';
-            const selectedAvatar = document.querySelector('.avatar-option.selected');
-            const emoji = selectedAvatar ? selectedAvatar.dataset.emoji : '🐧';
-
-            // Save data
-            localStorage.setItem('userName', nameInput);
-            localStorage.setItem('userAvatar', emoji);
-
-            // Switch screens
-            document.getElementById('onboarding').classList.remove('active');
-            document.getElementById('create-screen').classList.add('active');
-
-            // Show name on create screen
-            document.getElementById('welcome-name').textContent = nameInput;
-        }
-
-        function createNewCircle() {
-            const name = prompt("Circle name:", "Our Squad");
-            if (name) {
-                alert("Circle \"" + name + "\" created successfully!\nYou can now chat with your friends.");
-                // You can expand this later to go to main app
-            }
-        }
-
-        function joinWithLink() {
-            alert("Join with Link feature is coming soon!");
-        }
-
-        function resetApp() {
-            localStorage.clear();
-            location.reload();
-        }
-
-        // Initialize everything
-        window.onload = function() {
-            createAvatarGrid();
-            
-            // Make sure onboarding is visible at start
-            document.getElementById('onboarding').classList.add('active');
-            document.getElementById('create-screen').classList.remove('active');
-        }
-    </script>
-</body>
-</html>
+                        <div class="text-sm text-zinc-400">Start
